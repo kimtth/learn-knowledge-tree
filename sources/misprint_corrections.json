@@ -1,0 +1,178 @@
+[
+ {
+  "printed_ko": "안셀모<br/>명제집 (335~358)",
+  "corrected_ko": "안셀무스 (1033~1109)<br/>프로슬로기온 (1078)",
+  "printed_en": "Anselm<br/>Sentences (335–358)",
+  "corrected_en": "Anselm (1033–1109)<br/>Proslogion (1078)",
+  "reason": "《명제집》(Sentences) is Peter Lombard's work and 335~358 are not Anselm's years. Anselm wrote the Proslogion (1078).",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "볼노우 (폴란드 1903~1991)",
+  "corrected_ko": "볼노우 (독일 1903~1991)",
+  "printed_en": "Bollnow (Poland, 1903–1991)",
+  "corrected_en": "Bollnow (Germany, 1903–1991)",
+  "reason": "Otto Friedrich Bollnow was German.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "푸흐타 (영국 1798~1846)",
+  "corrected_ko": "푸흐타 (독일 1798~1846)",
+  "printed_en": "Puchta (England 1798–1846)",
+  "corrected_en": "Puchta (Germany 1798–1846)",
+  "reason": "Georg Friedrich Puchta was German.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "프랑스 혁명사 연구 (원문 표기)<br/>",
+  "corrected_ko": "",
+  "printed_en": "Studies of the French Revolution (as printed)<br/>",
+  "corrected_en": "",
+  "reason": "Fustel de Coulanges studied ancient institutions (The Ancient City), not the French Revolution.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "모르티에 (영국 1821~1898)",
+  "corrected_ko": "모르티예 (프랑스 1821~1898)",
+  "printed_en": "Mortillet (UK, 1821–1898)",
+  "corrected_en": "Mortillet (France, 1821–1898)",
+  "reason": "Gabriel de Mortillet was French.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "몸 (프랑스 1874~1965)",
+  "corrected_ko": "몸 (영국 1874~1965)",
+  "printed_en": "Maugham (France, 1874–1965)",
+  "corrected_en": "Maugham (UK, 1874–1965)",
+  "reason": "W. Somerset Maugham was British (born in Paris).",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "〈로리타〉",
+  "corrected_ko": "〈롤리타〉",
+  "printed_en": null,
+  "corrected_en": null,
+  "reason": "The usual Korean title of Lolita is 〈롤리타〉.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "거슈윈 (미술 1898~1937)",
+  "corrected_ko": "거슈윈 (미국 1898~1937)",
+  "printed_en": "Gershwin (1898–1937; mislabeled Fine Art in the source)",
+  "corrected_en": "Gershwin (US, 1898–1937)",
+  "reason": "The book prints 미술 (fine art) instead of 미국 (US).",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "이토 세이코 (1961)",
+  "corrected_ko": "이토 세이코 (1961~)",
+  "printed_en": "Seikō Itō (1961)",
+  "corrected_en": "Seikō Itō (born 1961)",
+  "reason": "The year is a birth year; Itō Seikō is alive.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "J. B. 코먼스",
+  "corrected_ko": "J. R. 코먼스",
+  "printed_en": "J. B. Commons",
+  "corrected_en": "J. R. Commons",
+  "reason": "John Rogers Commons: initials J. R.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "랑슬로 (독일 1616~1695)",
+  "corrected_ko": "랑슬로 (프랑스 1616~1695)",
+  "printed_en": "Lancelot (Germany 1616–1695)",
+  "corrected_en": "Lancelot (France 1616–1695)",
+  "reason": "Claude Lancelot was French.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "헤거슈트란트 (덴마크 1916~2004)",
+  "corrected_ko": "헤거슈트란트 (스웨덴 1916~2004)",
+  "printed_en": "Hägerstrand (Denmark, 1916–2004)",
+  "corrected_en": "Hägerstrand (Sweden, 1916–2004)",
+  "reason": "Torsten Hägerstrand was Swedish.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "위버 (영국 1894~1978)",
+  "corrected_ko": "위버 (미국 1894~1978)",
+  "printed_en": "Weaver (UK, 1894–1978)",
+  "corrected_en": "Weaver (US, 1894–1978)",
+  "reason": "Warren Weaver was American.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "말피기 (영국 1628~1694)",
+  "corrected_ko": "말피기 (이탈리아 1628~1694)",
+  "printed_en": "Malpighi (UK, 1628–1694)",
+  "corrected_en": "Malpighi (Italy, 1628–1694)",
+  "reason": "Marcello Malpighi was Italian.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "X선 발견 (원문) · 자연 방사능 발견 (1896)",
+  "corrected_ko": "자연 방사능 발견 (1896)",
+  "printed_en": "X-ray discovery (as in the source) · Discovery of natural radioactivity (1896)",
+  "corrected_en": "Discovery of natural radioactivity (1896)",
+  "reason": "Becquerel discovered radioactivity; X-rays were discovered by Röntgen.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "쿠엔틴 타란티노 (영국 1963~)",
+  "corrected_ko": "쿠엔틴 타란티노 (미국 1963~)",
+  "printed_en": "Quentin Tarantino (UK, born 1963)",
+  "corrected_en": "Quentin Tarantino (US, born 1963)",
+  "reason": "Quentin Tarantino is American.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "올리버 스톤 (미국 1946)",
+  "corrected_ko": "올리버 스톤 (미국 1946~)",
+  "printed_en": "Oliver Stone (US, 1946)",
+  "corrected_en": "Oliver Stone (US, born 1946)",
+  "reason": "The year is a birth year; Oliver Stone is alive.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "에우헤메로스 (BC 427?~347?)",
+  "corrected_ko": "에우헤메로스 (BC 4세기 말~3세기 초)",
+  "printed_en": "Euhemerus (427?–347? BC)",
+  "corrected_en": "Euhemerus (late 4th–early 3rd century BC)",
+  "reason": "427?~347? are Plato's years. Euhemerus was active around 300 BC; his exact years are unknown.",
+  "replacements": 2
+ },
+ {
+  "printed_ko": "근대 뇌과학의 기초<br/>파레",
+  "corrected_ko": "근대 외과학의 기초<br/>파레",
+  "printed_en": "Foundations of modern neuroscience<br/>Paré",
+  "corrected_en": "Foundations of modern surgery<br/>Paré",
+  "reason": "Ambroise Paré is known as a founder of modern surgery.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "파욜 (터키 1841~1925)",
+  "corrected_ko": "파욜 (프랑스 1841~1925)",
+  "printed_en": "Fayol (Turkey, 1841–1925)",
+  "corrected_en": "Fayol (France, 1841–1925)",
+  "reason": "Henri Fayol was French (born in Istanbul).",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "히로시 프로 · 1928년 설립",
+  "corrected_ko": "칸 프로 · 1928년 설립",
+  "printed_en": "Hiroshi Productions · Founded in 1928",
+  "corrected_en": "Kan Productions · Founded in 1928",
+  "reason": "Arashi Kanjūrō's company (寛プロ, 1928) reads 칸 프로; the body text on p. 391 also says 칸 프로.",
+  "replacements": 4
+ },
+ {
+  "printed_ko": "앨러스테어 사인 (영국)",
+  "corrected_ko": "앨러스테어 테인 (영국)",
+  "printed_en": null,
+  "corrected_en": null,
+  "reason": "Alastair Thain is pronounced 테인.",
+  "replacements": 2
+ }
+]

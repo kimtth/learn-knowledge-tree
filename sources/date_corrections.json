@@ -1,0 +1,590 @@
+[
+ {
+  "name": "1893 Diesel",
+  "name_ko": "1893 디젤",
+  "qid": "Q12674",
+  "printed": [
+   1858,
+   1931
+  ],
+  "corrected": [
+   1858,
+   1913
+  ],
+  "note": "Rudolf Diesel died 1913 (Wikidata, Wikipedia), not 1931"
+ },
+ {
+  "name": "Abbas Kiarostami",
+  "name_ko": "압바스 키아로스타미",
+  "qid": "Q55210",
+  "printed": [
+   1940,
+   null
+  ],
+  "corrected": [
+   1940,
+   2016
+  ],
+  "note": "died 2016 (Wikidata)"
+ },
+ {
+  "name": "Alphonse Bertillon",
+  "name_ko": "알퐁스 베르티옹",
+  "qid": "Q568386",
+  "printed": [
+   1853,
+   1904
+  ],
+  "corrected": [
+   1853,
+   1914
+  ],
+  "note": "Bertillon died 1914 (Wikidata, Wikipedia), not 1904"
+ },
+ {
+  "name": "Andrzej Wajda",
+  "name_ko": "안제이 바이다",
+  "qid": "Q106685",
+  "printed": [
+   1926,
+   null
+  ],
+  "corrected": [
+   1926,
+   2016
+  ],
+  "note": "Wajda died 2016 (Wikidata)"
+ },
+ {
+  "name": "Argyris",
+  "name_ko": "아지리스",
+  "qid": "Q1076951",
+  "printed": [
+   1923,
+   null
+  ],
+  "corrected": [
+   1923,
+   2013
+  ],
+  "note": "Argyris died 2013 (Wikidata)"
+ },
+ {
+  "name": "Beck",
+  "name_ko": "벡",
+  "qid": "Q302849",
+  "printed": [
+   1921,
+   null
+  ],
+  "corrected": [
+   1921,
+   2021
+  ],
+  "note": "died 2021 (Wikidata)"
+ },
+ {
+  "name": "Bock",
+  "name_ko": "보크",
+  "qid": "Q60769",
+  "printed": [
+   1489,
+   1554
+  ],
+  "corrected": [
+   1498,
+   1554
+  ],
+  "note": "Hieronymus Bock, botanist; Bock born 1498 (Wikidata, Wikipedia); printed 1489 digit swap"
+ },
+ {
+  "name": "Butor",
+  "name_ko": "뷔토르",
+  "qid": "Q309716",
+  "printed": [
+   1926,
+   null
+  ],
+  "corrected": [
+   1926,
+   2016
+  ],
+  "note": "died 2016 (Wikidata)"
+ },
+ {
+  "name": "Charles Jencks",
+  "name_ko": "찰스 젱스",
+  "qid": "Q354634",
+  "printed": [
+   1939,
+   null
+  ],
+  "corrected": [
+   1939,
+   2019
+  ],
+  "note": "died 2019 (Wikidata)"
+ },
+ {
+  "name": "Civil engineering: Bélidor",
+  "name_ko": "토목공학: 베리도르",
+  "qid": "Q767329",
+  "printed": [
+   1693,
+   1761
+  ],
+  "corrected": [
+   1698,
+   1761
+  ],
+  "note": "Bernard Forest de Bélidor born 1698 (Wikidata, en Wikipedia), not 1693"
+ },
+ {
+  "name": "Conrad",
+  "name_ko": "콘래드",
+  "qid": "Q82925",
+  "printed": [
+   1857,
+   1894
+  ],
+  "corrected": [
+   1857,
+   1924
+  ],
+  "note": "Joseph Conrad died 1924 (Wikidata Q82925), not 1894"
+ },
+ {
+  "name": "Friedrich von Gärtner",
+  "name_ko": "프리드리히 폰 가트너",
+  "qid": "Q66149",
+  "printed": [
+   1792,
+   1847
+  ],
+  "corrected": [
+   1791,
+   1847
+  ],
+  "note": "Born 10 Dec 1791 per Wikidata and Wikipedia"
+ },
+ {
+  "name": "George Roy Hill",
+  "name_ko": "조지 로이 힐",
+  "qid": "Q51570",
+  "printed": [
+   1922,
+   2002
+  ],
+  "corrected": [
+   1921,
+   2002
+  ],
+  "note": "Born 20 Dec 1921 per Wikidata and Wikipedia"
+ },
+ {
+  "name": "Habermas",
+  "name_ko": "Habermas",
+  "qid": "Q76357",
+  "printed": [
+   1929,
+   null
+  ],
+  "corrected": [
+   1929,
+   2026
+  ],
+  "note": "Habermas died 2026 per Wikidata"
+ },
+ {
+  "name": "Hemingway",
+  "name_ko": "헤밍웨이",
+  "qid": "Q23434",
+  "printed": [
+   1898,
+   1961
+  ],
+  "corrected": [
+   1899,
+   1961
+  ],
+  "note": "Hemingway born 21 July 1899 (Wikidata Q23434)"
+ },
+ {
+  "name": "Hertz",
+  "name_ko": "에르츠",
+  "qid": "Q1972058",
+  "printed": [
+   1882,
+   1915
+  ],
+  "corrected": [
+   1881,
+   1915
+  ],
+  "note": "Candidate wrong; Robert Hertz, French sociologist (1881–1915); Robert Hertz born 22 June 1881 (Wikidata, Wikipedia); printed 1882"
+ },
+ {
+  "name": "Jacques-Germain Soufflot",
+  "name_ko": "자크 제르맹 수플로",
+  "qid": "Q550244",
+  "printed": [
+   1687,
+   1758
+  ],
+  "corrected": [
+   1713,
+   1780
+  ],
+  "note": "Soufflot was born 1713 and died 1780 per Wikidata and Wikipedia"
+ },
+ {
+  "name": "Jean-Jacques Beineix",
+  "name_ko": "장 자크 베넥스",
+  "qid": "Q505626",
+  "printed": [
+   1946,
+   null
+  ],
+  "corrected": [
+   1946,
+   2022
+  ],
+  "note": "died 2022 (Wikidata)"
+ },
+ {
+  "name": "Jean-Luc Godard",
+  "name_ko": "장 뤽 고다르",
+  "qid": "Q53001",
+  "printed": [
+   1930,
+   null
+  ],
+  "corrected": [
+   1930,
+   2022
+  ],
+  "note": "Godard died 2022 (Wikidata)"
+ },
+ {
+  "name": "Kenzaburō Ōe",
+  "name_ko": "오에 겐자부로",
+  "qid": "Q80095",
+  "printed": [
+   1935,
+   null
+  ],
+  "corrected": [
+   1935,
+   2023
+  ],
+  "note": "died 2023 (Wikidata)"
+ },
+ {
+  "name": "Kriele",
+  "name_ko": "크릴레",
+  "qid": "Q106278",
+  "printed": [
+   1931,
+   null
+  ],
+  "corrected": [
+   1931,
+   2020
+  ],
+  "note": "Martin Kriele died 2020 per Wikidata"
+ },
+ {
+  "name": "Lorsch",
+  "name_ko": "로쉬",
+  "qid": "Q14948743",
+  "printed": [
+   1932,
+   null
+  ],
+  "corrected": [
+   1932,
+   2025
+  ],
+  "note": "Lorsch died 5 Aug 2025 (Wikidata, HBS obituary)"
+ },
+ {
+  "name": "Lowi",
+  "name_ko": "로이",
+  "qid": "Q7781847",
+  "printed": [
+   1931,
+   null
+  ],
+  "corrected": [
+   1931,
+   2017
+  ],
+  "note": "Theodore Lowi died 2017"
+ },
+ {
+  "name": "March",
+  "name_ko": "마치",
+  "qid": "Q1352604",
+  "printed": [
+   1928,
+   null
+  ],
+  "corrected": [
+   1928,
+   2018
+  ],
+  "note": "James G. March died 2018 (Wikidata)"
+ },
+ {
+  "name": "Mortillet",
+  "name_ko": "모르티에",
+  "qid": "Q740782",
+  "printed": [
+   1834,
+   1913
+  ],
+  "corrected": [
+   1821,
+   1898
+  ],
+  "note": "Gabriel de Mortillet 1821-1898 (Wikidata); printed 1834-1913 are Lubbock's years"
+ },
+ {
+  "name": "Moufet",
+  "name_ko": "모펫",
+  "qid": "Q668763",
+  "printed": [
+   1553,
+   1603
+  ],
+  "corrected": [
+   1553,
+   1604
+  ],
+  "note": "Thomas Muffet died June 1604 (Wikidata, Wikipedia)"
+ },
+ {
+  "name": "Piero Fosco",
+  "name_ko": "피에로 포스코",
+  "qid": "Q53043",
+  "printed": [
+   1882,
+   1959
+  ],
+  "corrected": [
+   1883,
+   1959
+  ],
+  "note": "Piero Fosco = pseudonym of Giovanni Pastrone, born 13 Sep 1883 (Wikidata, Wikipedia)"
+ },
+ {
+  "name": "Richard Rogers",
+  "name_ko": "리처드 로저스",
+  "qid": "Q237412",
+  "printed": [
+   1933,
+   null
+  ],
+  "corrected": [
+   1933,
+   2021
+  ],
+  "note": "died 2021 (Wikidata)"
+ },
+ {
+  "name": "Rivinus",
+  "name_ko": "리비어스",
+  "qid": "Q64018",
+  "printed": [
+   1652,
+   1725
+  ],
+  "corrected": [
+   1652,
+   1723
+  ],
+  "note": "Rivinus died 1723 (Wikidata)"
+ },
+ {
+  "name": "Robert Venturi",
+  "name_ko": "로버트 벤투리",
+  "qid": "Q212312",
+  "printed": [
+   1925,
+   null
+  ],
+  "corrected": [
+   1925,
+   2018
+  ],
+  "note": "died 2018 (Wikidata)"
+ },
+ {
+  "name": "Ryū Murakami",
+  "name_ko": "무라카미 류",
+  "qid": "Q380265",
+  "printed": [
+   1952,
+   null
+  ],
+  "corrected": [
+   1952,
+   2026
+  ],
+  "note": "Died 2026 per Wikidata and English Wikipedia"
+ },
+ {
+  "name": "Shintarō Ishihara",
+  "name_ko": "이시하라 신타로",
+  "qid": "Q38849",
+  "printed": [
+   1932,
+   null
+  ],
+  "corrected": [
+   1932,
+   2022
+  ],
+  "note": "died 2022 (Wikidata)"
+ },
+ {
+  "name": "Shostakovich",
+  "name_ko": "쇼스타코비치",
+  "qid": "Q80135",
+  "printed": [
+   1905,
+   1975
+  ],
+  "corrected": [
+   1906,
+   1975
+  ],
+  "note": "Shostakovich born 25 Sep 1906 (Wikidata Q80135)"
+ },
+ {
+  "name": "Stanley Donen",
+  "name_ko": "스탠리 도넌",
+  "qid": "Q48765",
+  "printed": [
+   1924,
+   null
+  ],
+  "corrected": [
+   1924,
+   2019
+  ],
+  "note": "died 2019 (Wikidata)"
+ },
+ {
+  "name": "Strabo",
+  "name_ko": "스트라본",
+  "qid": "Q45936",
+  "printed": [
+   -63,
+   -23
+  ],
+  "corrected": [
+   -63,
+   23
+  ],
+  "note": "Strabo died c. AD 23/24 (Wikidata 21/23/24); printed as 23 BC"
+ },
+ {
+  "name": "Thorndike",
+  "name_ko": "손다이크",
+  "qid": "Q309765",
+  "printed": [
+   1876,
+   1949
+  ],
+  "corrected": [
+   1874,
+   1949
+  ],
+  "note": "Edward Thorndike born 31 Aug 1874 (Wikidata, Wikipedia), not 1876"
+ },
+ {
+  "name": "Van Wouden",
+  "name_ko": "반 바우덴",
+  "qid": "Q111707806",
+  "printed": [
+   1908,
+   null
+  ],
+  "corrected": [
+   1908,
+   1987
+  ],
+  "note": "died 1987 (Wikidata)"
+ },
+ {
+  "name": "Von Mises",
+  "name_ko": "미제스",
+  "qid": "Q84292",
+  "printed": [
+   1881,
+   1973
+  ],
+  "corrected": [
+   1883,
+   1953
+  ],
+  "note": "Statistics context (collective, statistical functions) = Richard von Mises, not Ludwig; Richard von Mises 1883-1953 (Wikidata); printed years are Ludwig's"
+ },
+ {
+  "name": "Watson",
+  "name_ko": "왓슨",
+  "qid": "Q83333",
+  "printed": [
+   1928,
+   null
+  ],
+  "corrected": [
+   1928,
+   2025
+  ],
+  "note": "James Watson died 2025 (Wikidata)"
+ },
+ {
+  "name": "Weaver",
+  "name_ko": "위버",
+  "qid": "Q510591",
+  "printed": [
+   1894,
+   1961
+  ],
+  "corrected": [
+   1894,
+   1978
+  ],
+  "note": "Warren Weaver (coined 'molecular biology'); printed 'England' is also wrong; Warren Weaver died 1978 (Wikidata)"
+ },
+ {
+  "name": "White",
+  "name_ko": "화이트",
+  "qid": "Q434818",
+  "printed": [
+   1928,
+   null
+  ],
+  "corrected": [
+   1928,
+   2018
+  ],
+  "note": "Historian Hayden White (1928-2018) in historiography diagram, not astronaut Ed White"
+ },
+ {
+  "name": "Yoshikichi Furui",
+  "name_ko": "후루이 요시키치",
+  "qid": "Q2500054",
+  "printed": [
+   1973,
+   null
+  ],
+  "corrected": [
+   1937,
+   2020
+  ],
+  "note": "Born 1937 (printed 1973 is a digit swap); died 2020"
+ }
+]
