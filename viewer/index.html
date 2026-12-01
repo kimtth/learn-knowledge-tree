@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Tree · 지식의 나무</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2354a36f'/%3E%3Cstop offset='1' stop-color='%231c6a39'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4 4)' stroke='%23fff' fill='none' stroke-linecap='round'%3E%3Cpath stroke-width='2' d='M12 21v-7'/%3E%3Cpath stroke-width='1.6' d='M12 14 6 9m6 5 6-5m-6 5V5.5'/%3E%3Cpath stroke-width='1.2' opacity='.6' d='M6 9 3.5 4.5M18 9l2.5-4.5'/%3E%3C/g%3E%3Cg transform='translate(4 4)' fill='%23fff'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Ccircle cx='6' cy='9' r='2.1' opacity='.9'/%3E%3Ccircle cx='18' cy='9' r='2.1' opacity='.9'/%3E%3Ccircle cx='3.5' cy='4.5' r='1.4' opacity='.6'/%3E%3Ccircle cx='20.5' cy='4.5' r='1.4' opacity='.6'/%3E%3Ccircle cx='12' cy='14' r='1.3'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+  :root { --bg:#f4f2ec; --panel:#ffffff; --ink:#1d1d1f; --muted:#5f5f66; --line:#d8d4c8; --accent:#2f6db3; --hl:#e8590c; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  html:lang(ja), html:lang(ja) body { font-family:"Yu Gothic UI","Yu Gothic","Meiryo","Hiragino Sans","Noto Sans JP",system-ui,sans-serif; }
+  html:lang(zh-CN), html:lang(zh-CN) body { font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif; }
+  body { display:flex; flex-direction:column; }
+  header {
+    --tree-accent:color-mix(in srgb, var(--cp-success) 55%, var(--cp-text));
+    --tree-tint:color-mix(in srgb, var(--tree-accent) 12%, transparent);
+    --field:color-mix(in srgb, var(--cp-text) 6%, var(--cp-surface));
+    --field-hover:color-mix(in srgb, var(--cp-text) 10%, var(--cp-surface));
+    position:relative; z-index:2; flex:none; display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+    min-height:56px; padding:8px 16px;
+    font-family:"Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--cp-surface);
+    box-shadow:0 1px 0 var(--cp-border), 0 4px 16px rgba(0,0,0,.04);
+  }
+  header h1 {
+    display:flex; align-items:center; gap:10px; margin:0 10px 0 0; padding-right:16px;
+    font-size:17px; font-weight:650; letter-spacing:-0.01em; color:var(--cp-text);
+    border-right:1px solid var(--cp-border);
+  }
+  .tree-mark {
+    display:grid; place-items:center; flex:none; width:34px; height:34px; border-radius:10px;
+    color:var(--cp-surface);
+    background:linear-gradient(135deg, color-mix(in srgb, var(--tree-accent) 70%, var(--cp-surface)), var(--tree-accent));
+    box-shadow:0 2px 6px color-mix(in srgb, var(--tree-accent) 30%, transparent);
+  }
+  .tree-mark svg { width:22px; height:22px; }
+  #diagram { max-width:min(300px, 30vw); }
+  select, input, button { font:inherit; font-size:13px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button { cursor:pointer; }
+  button:hover { background:#f0f4fa; }
+  header :is(select, input, button) {
+    max-width:100%; height:34px; padding:0 12px; font-size:13px; color:var(--cp-text);
+    background-color:var(--field); border:1px solid transparent; border-radius:8px;
+    transition:background-color .15s, border-color .15s, box-shadow .15s;
+  }
+  header select {
+    appearance:none; -webkit-appearance:none; padding-right:30px; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 10px center;
+  }
+  header input {
+    padding-left:32px; width:160px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:11px center;
+  }
+  header input::placeholder { color:var(--cp-text-muted); opacity:1; }
+  header :is(select, input, button):hover { background-color:var(--field-hover); }
+  header :is(select, input):focus { outline:none; background-color:var(--cp-surface); border-color:var(--tree-accent); box-shadow:0 0 0 3px var(--tree-tint); }
+  header button { font-weight:500; }
+  header button:focus-visible { outline:2px solid var(--tree-accent); outline-offset:2px; }
+  #toggleInfo { margin-left:auto; }
+  #main { flex:1; min-height:0; display:flex; overflow:hidden; color-scheme:light; }
+  #wrap {
+    display:grid; grid-template: minmax(0, 1fr) 16px / minmax(0, 1fr) 16px;
+    flex:1; min-width:0; overflow:hidden; background:var(--line);
+  }
+  #viewport { position:relative; min-width:0; min-height:0; overflow:hidden; background:var(--bg); }
+  #scrollX { grid-area:2 / 1; overflow-x:scroll; overflow-y:hidden; }
+  #scrollY { grid-area:1 / 2; overflow-x:hidden; overflow-y:scroll; }
+  .scrollbar { background:var(--bg); }
+  .scrollbar:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .scrollbar > div { min-width:1px; min-height:1px; }
+  .scrollbar::-webkit-scrollbar { width:16px; height:16px; }
+  .scrollbar::-webkit-scrollbar-thumb { background:#73736d; border:3px solid var(--bg); border-radius:8px; }
+  #cy { position:absolute; inset:0; }
+  #zoom { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; gap:4px; }
+  #zoom button { width:34px; height:34px; font-size:18px; padding:0; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+  aside { width:330px; background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:14px; font-size:13px; line-height:1.5; }
+  body.hide-info aside { display:none; }
+  aside h2 { font-size:16px; margin:2px 0 8px; }
+  aside img.portrait { width:120px; border:1px solid var(--line); border-radius:6px; }
+  aside .muted { color:var(--muted); }
+  aside table { border-collapse:collapse; width:100%; margin-top:8px; }
+  aside td { border-top:1px solid var(--line); padding:4px; vertical-align:top; }
+  aside td:first-child { color:var(--muted); white-space:nowrap; }
+  .legend div { display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .legend i { display:inline-block; width:34px; border-top:2.5px solid #3a3a3a; }
+  .legend i.dot { border-top:2.5px dashed #2f6db3; }
+  #status { color:var(--cp-text-soft); font-size:12px; }
+  #toggleInfo.on, #lock.on { color:var(--tree-accent); background-color:var(--tree-tint); border-color:transparent; }
+  .wikibtn { display:inline-block; margin:2px 0 10px; padding:6px 10px; border-radius:6px; background:#2f6db3; color:#fff !important; text-decoration:none; font-weight:bold; }
+  .wikibtn:hover { background:#24578f; }
+  .desc { margin:4px 0 10px; line-height:1.5; }
+  .desc small { display:block; color:#666; margin-top:4px; }
+  .close { float:right; border:none; background:none; font-size:18px; line-height:1; padding:0 2px; color:var(--muted); }
+  footer {
+    flex:none; padding:4px 12px; text-align:center; font-size:12px;
+    background:var(--cp-surface); color:var(--cp-text-muted); border-top:1px solid var(--cp-border);
+  }
+  footer a { color:var(--cp-link); }
+</style>
+</head>
+<body class="hide-info">
+<header>
+  <h1>
+    <span class="tree-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="2" d="M12 21v-7"/>
+          <path stroke-width="1.6" d="M12 14 6 9m6 5 6-5m-6 5V5.5"/>
+          <path stroke-width="1.2" opacity=".6" d="M6 9 3.5 4.5M18 9l2.5-4.5"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="12" cy="5" r="2.5"/>
+          <circle cx="6" cy="9" r="2.1" opacity=".9"/>
+          <circle cx="18" cy="9" r="2.1" opacity=".9"/>
+          <circle cx="3.5" cy="4.5" r="1.4" opacity=".6"/>
+          <circle cx="20.5" cy="4.5" r="1.4" opacity=".6"/>
+          <circle cx="12" cy="14" r="1.3"/>
+        </g>
+      </svg>
+    </span>
+    <span id="appTitle">Knowledge Tree</span>
+  </h1>
+  <select id="lang"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN" lang="zh-CN">简体中文</option></select>
+  <select id="diagram"></select>
+  <select id="layout"><option value="preset"></option><option value="dagre"></option></select>
+  <input id="search" size="16">
+  <button id="toggleInfo"></button>
+  <button id="lock"></button>
+  <span id="status"></span>
+</header>
+<div id="main">
+  <div id="wrap">
+    <div id="viewport">
+      <div id="cy"></div>
+      <div id="zoom">
+        <button id="zin">+</button>
+        <button id="zout">−</button>
+        <button id="fit">⤢</button>
+        <button id="fitw">↔</button>
+      </div>
+    </div>
+    <div id="scrollX" class="scrollbar" tabindex="0" role="region" aria-controls="cy"><div></div></div>
+    <div id="scrollY" class="scrollbar" tabindex="0" role="region" aria-controls="cy"><div></div></div>
+  </div>
+  <aside id="info"></aside>
+</div>
+<footer>
+  <span id="projectCredit">Knowledge Tree is part of Cosmopedia</span> ·
+  <span id="creatorCredit">Created by</span> <a href="https://github.com/kimtth/learn-knowledge-tree" target="_blank" rel="noopener">kimtth</a>
+</footer>
+<script src="lib/cytoscape.min.js"></script>
+<script src="lib/cytoscape-dagre.min.js"></script>
+<script src="data/_index.js"></script>
+<script src="data/_index_zh_CN.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const I18N = {
+  ko: {
+    title: "지식의 나무", consolidated: "전체 흐름", part: "페이지별", preset: "고정 배치", dagre: "자동 배치",
+    search: "검색", info: "ⓘ 안내", infoTip: "안내 패널 보이기·숨기기",
+    zin: "확대", zout: "축소", fit: "전체 보기", fitw: "가로 폭에 맞추기", hide: "숨기기",
+    scrollX: "도표 가로 스크롤", scrollY: "도표 세로 스크롤",
+    projectCredit: "지식의 나무는 Cosmopedia의 일부입니다", creatorCredit: "제작:",
+    wikiOpen: "영어 위키백과", wikiSearch: "영어 위키백과에서 찾기",
+    descLoading: "설명을 불러오는 중…", descFrom: "출처: 위키백과", descNone: "위키백과 설명을 찾지 못했다.",
+    locked: "🔒 잠금", unlocked: "🔓 잠금 해제",
+    lockTip: "잠금: 카드를 끌 수 없고, 마우스 휠은 화면을 스크롤합니다 (Shift+휠: 가로, Ctrl+휠: 확대·축소). 해제하면 카드를 끌고 휠로 확대·축소합니다.", loading: "불러오는 중…", layout: "배치 중…",
+    about: "안내",
+    howto: "항목에 마우스를 올리면 연결된 선이 강조됩니다. 인물이나 작품을 누르면 이미지 출처와 라이선스가 보입니다. 파란 테두리는 인물, 갈색 테두리는 건축물·미술 작품입니다. 항목을 두 번 누르면 영어 위키백과가 열립니다.",
+    solid: "책에 있는 연결", dotted: "문맥과 조사로 추가한 연결",
+    credits: "인물 초상과 작품 이미지는 위키데이터를 통해 연결한 위키미디어 공용의 120 px 썸네일입니다. 퍼블릭 도메인, CC0, CC BY, CC BY-SA 이미지만 사용합니다. 자세한 내용은 <a href=\"credits.html\">출처 목록</a>을 보세요.",
+    back: "← 돌아가기", life: "생몰년", image: "이미지", author: "작성자", license: "라이선스", wiki: "위키백과",
+  },
+  en: {
+    title: "Knowledge Tree", consolidated: "Complete flow", part: "Per page", preset: "Fixed layout", dagre: "Auto layout",
+    search: "Search", info: "ⓘ About", infoTip: "Show or hide the side panel",
+    zin: "Zoom in", zout: "Zoom out", fit: "Show the whole diagram", fitw: "Fit to width", hide: "Hide",
+    scrollX: "Scroll diagram horizontally", scrollY: "Scroll diagram vertically",
+    projectCredit: "Knowledge Tree is part of Cosmopedia", creatorCredit: "Created by",
+    wikiOpen: "English Wikipedia", wikiSearch: "Search English Wikipedia",
+    descLoading: "Loading description…", descFrom: "Source: Wikipedia", descNone: "No Wikipedia description was found.",
+    locked: "🔒 Locked", unlocked: "🔓 Unlocked",
+    lockTip: "Locked: cards cannot be dragged and the mouse wheel scrolls the view (Shift+wheel: sideways, Ctrl+wheel: zoom). Unlock to drag cards and zoom with the wheel.", loading: "loading…", layout: "layout…",
+    about: "About",
+    howto: "Hover an item to highlight its links. Click a person or a work to see the image source and license. Blue borders mark people; brown borders mark buildings and artworks. Double-click an item to open English Wikipedia.",
+    solid: "Line in the book", dotted: "Line added from context and research",
+    credits: "Portraits and pictures of works are 120 px Wikimedia Commons thumbnails, linked through Wikidata. Only public-domain, CC0, CC BY and CC BY-SA images are used. See the <a href=\"credits.html\">credits</a>.",
+    back: "← back", life: "Life", image: "Image", author: "Author", license: "License", wiki: "Wikipedia (ko)",
+  },
+  ja: {
+    title: "知識の木", consolidated: "全体の流れ", part: "ページ別", preset: "固定配置", dagre: "自動配置",
+    search: "検索", info: "ⓘ 案内", infoTip: "案内パネルの表示・非表示",
+    zin: "拡大", zout: "縮小", fit: "全体を表示", fitw: "横幅に合わせる", hide: "隠す",
+    scrollX: "図を横にスクロール", scrollY: "図を縦にスクロール",
+    projectCredit: "知識の木は Cosmopedia の一部です", creatorCredit: "制作:",
+    wikiOpen: "英語版ウィキペディア", wikiSearch: "英語版ウィキペディアで検索",
+    descLoading: "説明を読み込み中…", descFrom: "出典: ウィキペディア", descNone: "ウィキペディアの説明が見つからなかった。",
+    locked: "🔒 ロック", unlocked: "🔓 ロック解除",
+    lockTip: "ロック中: カードは動かせず、マウスホイールで画面をスクロールする (Shift+ホイール: 横、Ctrl+ホイール: 拡大・縮小)。解除するとカードを動かし、ホイールで拡大・縮小できる。", loading: "読み込み中…", layout: "配置中…",
+    about: "案内",
+    howto: "項目にマウスを重ねると、つながる線が強調される。人物や作品をクリックすると、画像の出典とライセンスが表示される。青い枠は人物、茶色の枠は建築物・美術作品を表す。項目をダブルクリックすると英語版ウィキペディアが開く。",
+    solid: "本にある線", dotted: "文脈と調査で追加した線",
+    credits: "人物の肖像と作品の画像は、ウィキデータを通じて結び付けたウィキメディア・コモンズの 120 px サムネイルである。パブリックドメイン、CC0、CC BY、CC BY-SA の画像だけを使う。詳しくは<a href=\"credits.html\">出典一覧</a>を参照。",
+    back: "← 戻る", life: "生没年", image: "画像", author: "作者", license: "ライセンス", wiki: "ウィキペディア",
+  },
+  "zh-CN": {
+    title: "知识树", consolidated: "完整脉络", part: "单页", preset: "固定布局", dagre: "自动布局",
+    search: "搜索", info: "ⓘ 说明", infoTip: "显示或隐藏侧栏",
+    zin: "放大", zout: "缩小", fit: "显示完整图表", fitw: "适应宽度", hide: "隐藏",
+    scrollX: "横向滚动图表", scrollY: "纵向滚动图表",
+    projectCredit: "知识树是 Cosmopedia 的一部分", creatorCredit: "制作：",
+    wikiOpen: "中文维基百科", wikiSearch: "在中文维基百科中搜索",
+    descLoading: "正在加载简介…", descFrom: "来源：维基百科", descNone: "未找到维基百科简介。",
+    locked: "🔒 已锁定", unlocked: "🔓 已解锁",
+    lockTip: "锁定时无法拖动卡片，滚轮用于滚动图表（Shift + 滚轮横向滚动，Ctrl + 滚轮缩放）。解锁后可拖动卡片并用滚轮缩放。",
+    loading: "正在加载…", layout: "正在调整布局…",
+    about: "说明",
+    howto: "将鼠标悬停在条目上可突出显示相关连线。点击人物或作品可查看图片来源和许可。蓝色边框代表人物，棕色边框代表建筑或艺术作品。双击条目可在中文维基百科中搜索。",
+    solid: "原始资料中记载的关系", dotted: "根据背景资料和研究补充的关系",
+    credits: "人物肖像和作品图片是通过维基数据关联的维基共享资源 120 像素缩略图。仅使用公有领域、CC0、CC BY 和 CC BY-SA 图片。请参阅<a href=\"credits.html\">图片来源与许可</a>。",
+    back: "← 返回", life: "生卒年", image: "图片", author: "作者", license: "许可", wiki: "维基百科",
+  },
+};
+const t = (k) => I18N[$("lang").value][k];
+function applyLang() {
+  const L = $("lang").value;
+  document.documentElement.lang = L;
+  $("appTitle").textContent = t("title");
+  $("layout").options[0].text = t("preset"); $("layout").options[1].text = t("dagre");
+  $("search").placeholder = t("search");
+  $("toggleInfo").textContent = t("info"); $("toggleInfo").title = t("infoTip");
+  $("zin").title = t("zin"); $("zout").title = t("zout"); $("fit").title = t("fit"); $("fitw").title = t("fitw");
+  $("lock").title = t("lockTip"); $("lock").textContent = t(locked ? "locked" : "unlocked");
+  $("scrollX").setAttribute("aria-label", t("scrollX")); $("scrollY").setAttribute("aria-label", t("scrollY"));
+  $("projectCredit").textContent = t("projectCredit");
+  $("creatorCredit").textContent = t("creatorCredit");
+}
+const PART_COLORS = ["#e7eef8", "#eaf4e6", "#fbefe1", "#f3e8f6", "#e4f3f2", "#f8e8e8", "#eef0e0", "#e9e9f6"];
+const PART_BORDERS = ["#7d9ccc", "#7fae6f", "#d39a55", "#a47ab6", "#5ea8a2", "#c77a7a", "#a5a55a", "#8484c4"];
+const graphFonts = {
+  ja: "Yu Gothic UI, Yu Gothic, Meiryo, Hiragino Sans, Noto Sans JP, sans-serif",
+  "zh-CN": "Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif",
+};
+let cy = null, current = null, segSign = 1, keepView = null, locked = true;
+
+const style = [
+  { selector: "node", style: {
+      "label": "data(label)", "text-wrap": "wrap", "font-size": 13, "line-height": 1.3,
+      "text-overflow-wrap": () => $("lang").value === "zh-CN" ? "anywhere" : "whitespace",
+      "font-family": () => graphFonts[$("lang").value] || "Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif", "color": "#1d1d1f",
+      "text-valign": "center", "text-halign": "center",
+      "shape": "round-rectangle", "background-color": "#ffffff", "border-width": 1.5, "border-color": "#9a968c",
+      "min-zoomed-font-size": 6 } },
+  { selector: "node[w]", style: { "width": "data(w)", "height": "data(h)" } },
+  { selector: "node[kind='text']", style: { "text-max-width": (n) => (n.data("w") - 18) + "px" } },
+  { selector: "node[kind='person'], node[kind='work']", style: {
+      "background-image": "data(img)", "background-image-crossorigin": "null",
+      "background-fit": "none", "background-clip": "none",
+      "background-width": (n) => (n.data("iw") || 64) + "px", "background-height": (n) => (n.data("ih") || 80) + "px",
+      "background-position-x": (n) => (6 + (64 - (n.data("iw") || 64)) / 2) + "px", "background-position-y": "50%",
+      "background-image-containment": "inside", "text-halign": "center", "text-margin-x": 36,
+      "text-max-width": (n) => (n.data("w") - 86) + "px", "border-width": 2, "border-color": "#2f6db3" } },
+  { selector: "node[kind='title']", style: {
+      "background-opacity": 0, "border-width": 0, "font-weight": "bold", "font-size": 13,
+      "text-max-width": (n) => (n.data("w") - 8) + "px", "events": "no" } },
+  { selector: "node[kind='work']", style: { "border-color": "#a0642a", "background-color": "#fffaf3" } },
+  { selector: "node[kind='junction']", style: { "shape": "ellipse", "background-color": "#3a3a3a", "border-width": 0, "label": "" } },
+  { selector: "node[kind='box']", style: {
+      "text-valign": "top", "text-halign": "center", "text-margin-y": -6, "font-weight": "bold", "font-size": 13,
+      "background-color": "#fffdf7", "background-opacity": 0.9, "border-color": "#6f6b62", "border-width": 1.5,
+      "padding": 10, "text-max-width": "340px", "compound-sizing-wrt-labels": "include", "text-margin-y": 0 } },
+  { selector: "node[kind='group']", style: {
+      "text-valign": "top", "text-halign": "center", "text-margin-y": -8, "font-size": 18, "font-weight": "bold",
+      "background-color": "data(fill)", "background-opacity": 0.75, "border-style": "solid", "border-width": 2,
+      "border-color": "data(stroke)", "padding": 16, "color": "#2b2b2b", "compound-sizing-wrt-labels": "include", "text-margin-y": 0 } },
+  { selector: "edge", style: {
+      "curve-style": "taxi", "taxi-direction": "downward", "taxi-turn": "50%", "taxi-turn-min-distance": 10,
+      "width": 2.2, "line-color": "#3a3a3a", "target-arrow-color": "#3a3a3a", "source-arrow-color": "#3a3a3a",
+      "arrow-scale": 1.1, "label": "data(label)", "font-size": 11, "color": "#2b2b2b",
+      "text-background-color": "#ffffff", "text-background-opacity": 0.95, "text-background-padding": 2,
+      "text-background-shape": "round-rectangle", "text-wrap": "wrap", "text-max-width": "180px",
+      "min-zoomed-font-size": 9 } },
+  { selector: "edge[tdir]", style: { "taxi-direction": "data(tdir)" } },
+  { selector: "edge[sw]", style: {
+      "curve-style": "segments", "edge-distances": "node-position",
+      "segment-weights": (e) => e.data("sw"), "segment-distances": (e) => e.data("sd"),
+      "source-endpoint": (e) => e.data("se"), "target-endpoint": (e) => e.data("te") } },
+  { selector: "edge[?arrow]", style: { "target-arrow-shape": "triangle" } },
+  { selector: "edge[?both]", style: { "source-arrow-shape": "triangle" } },
+  { selector: "edge[?dotted]", style: { "line-style": "dashed", "line-dash-pattern": [7, 5], "width": 2,
+      "line-color": "#2f6db3", "target-arrow-color": "#2f6db3", "source-arrow-color": "#2f6db3", "color": "#21528a" } },
+  { selector: "edge[?thick]", style: { "width": 5, "line-color": "#9b9b9b" } },
+  { selector: ".faded", style: { "opacity": 0.15 } },
+  { selector: "node.focus", style: { "border-color": "#e8590c", "border-width": 4 } },
+  { selector: "edge.focus", style: { "line-color": "#e8590c", "target-arrow-color": "#e8590c", "source-arrow-color": "#e8590c", "width": 3.5, "z-index": 99 } },
+  { selector: ".hit", style: { "border-width": 5, "border-color": "#e8590c" } },
+];
+
+function about() {
+  $("info").innerHTML = `
+    <button class="close" title="${t("hide")}" onclick="setInfo(false)">×</button>
+    <h2>${t("about")}</h2>
+    <p>${t("howto")}</p>
+    <div class="legend">
+      <div><i></i> ${t("solid")}</div>
+      <div><i class="dot"></i> ${t("dotted")}</div>
+    </div>
+    <p class="muted">${t("credits")}</p>
+    <div id="notes">${current ? notesHtml(current) : ""}</div>`;
+}
+
+function notesHtml(data) {
+  const notes = (data.comments || []).filter((c) => !/^(source:|consolidated from:)/.test(c));
+  return `<h2>${esc(data.title)}</h2><p class="muted">${esc(data.file)}</p>` +
+    (notes.length ? "<ul>" + notes.map((c) => `<li>${linkify(c)}</li>`).join("") + "</ul>" : "");
+}
+function linkify(s) { return esc(s).replace(/https?:\/\/[^\s)]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`); }
+
+// Shown in the list: every consolidated diagram, and per-page diagrams that no consolidated diagram covers.
+// The displayed name is the topic only: the file name, such as "건축" or "Architecture".
+const shortTitle = (d) => d.name || d.title;
+function fillDiagrams() {
+  const lang = $("lang").value;
+  const items = KT_INDEX.filter((d) => d.lang === lang && !d.hidden)
+    .map((d) => ({ ...d, label: shortTitle(d) }))
+    .sort((a, b) => a.label.localeCompare(b.label, lang));
+  $("diagram").innerHTML = items.map((d) => `<option value="${esc(d.slug)}">${esc(d.label)}${d.images ? ` · ${d.images}📷` : ""}</option>`).join("");
+  const want = new URLSearchParams(location.hash.slice(1)).get("d");
+  if (want && items.some((d) => d.slug === want)) $("diagram").value = want;
+  load($("diagram").value);
+}
+
+function load(slug) {
+  if (!slug) return;
+  history.replaceState(null, "", "#d=" + encodeURIComponent(slug));
+  if (window.KT_DATA && KT_DATA[slug]) return render(KT_DATA[slug]);
+  $("status").textContent = t("loading");
+  const s = document.createElement("script");
+  s.src = `data/${encodeURIComponent(slug)}.js`;
+  s.onload = () => render(KT_DATA[slug]);
+  document.body.appendChild(s);
+}
+
+function colorParts(elements) {
+  const tops = elements.filter((e) => e.data.kind === "group" && !e.data.parent);
+  tops.forEach((e, i) => { e.data.fill = PART_COLORS[i % PART_COLORS.length]; e.data.stroke = PART_BORDERS[i % PART_BORDERS.length]; });
+  const parent = new Map(elements.filter((e) => !e.data.source).map((e) => [e.data.id, e.data.parent]));
+  for (const e of elements) {
+    if (e.data.kind === "group" && e.data.parent) {
+      let p = e.data.parent; while (parent.get(p)) p = parent.get(p);
+      const top = tops.find((t) => t.data.id === p);
+      e.data.fill = "#ffffff"; e.data.stroke = top ? top.data.stroke : "#8aa1bd";
+    }
+  }
+}
+
+// Turn the precomputed absolute route of each edge into Cytoscape segment parameters.
+function applyRoutes() {
+  const calc = (e, sign) => {
+    const pts = e.data("route"), s = e.source().position(), t = e.target().position();
+    const dx = t.x - s.x, dy = t.y - s.y, L2 = dx * dx + dy * dy;
+    if (!pts || pts.length < 3 || L2 < 1) return null;
+    const L = Math.sqrt(L2), w = [], d = [];
+    for (const [bx, by] of pts.slice(1, -1)) {
+      const vx = bx - s.x, vy = by - s.y;
+      w.push(((vx * dx + vy * dy) / L2).toFixed(4));
+      d.push((sign * (vx * dy - vy * dx) / L).toFixed(1));
+    }
+    const [x0, y0] = pts[0], [x1, y1] = pts[pts.length - 1];
+    const se = e.source().isParent() ? "outside-to-node" : `${(x0 - s.x).toFixed(1)}px ${(y0 - s.y).toFixed(1)}px`;
+    const te = e.target().isParent() ? "outside-to-node" : `${(x1 - t.x).toFixed(1)}px ${(y1 - t.y).toFixed(1)}px`;
+    return { sw: w.join(" "), sd: d.join(" "), se, te };
+  };
+  const simple = (e) => !e.source().isParent() && !e.target().isParent();
+  const edges = cy.edges().filter((e) => simple(e) && e.data("route") && e.data("route").length > 2);
+  // Calibrate the sign convention of segment-distances once, using the first routed edge.
+  const probe = edges[0];
+  if (probe) {
+    probe.data(calc(probe, 1));
+    const want = probe.data("route")[1], got = probe.segmentPoints() && probe.segmentPoints()[0];
+    segSign = got && Math.hypot(got.x - want[0], got.y - want[1]) > 2 ? -1 : 1;
+  }
+  cy.batch(() => edges.forEach((e) => { const v = calc(e, segSign); if (v) e.data(v); }));
+  // Straight routes (start and end only) still use the exact ELK endpoints.
+  cy.batch(() => cy.edges().filter((e) => simple(e) && e.data("route") && e.data("route").length === 2).forEach((e) => {
+    const [x0, y0] = e.data("route")[0], [x1, y1] = e.data("route")[1], s = e.source().position(), t = e.target().position();
+    e.style({ "curve-style": "straight",
+      "source-endpoint": e.source().isParent() ? "outside-to-node" : `${x0 - s.x}px ${y0 - s.y}px`,
+      "target-endpoint": e.target().isParent() ? "outside-to-node" : `${x1 - t.x}px ${y1 - t.y}px` });
+  }));
+}
+
+function autoLayout() {
+  return { name: "dagre", rankDir: "TB", nodeSep: 22, rankSep: 55, edgeSep: 10, fit: false, padding: 30,
+    nodeDimensionsIncludeLabels: false, animate: false };
+}
+
+// Consolidated diagrams in auto mode: lay out each part on its own, then stack parts in page order.
+function stackParts() {
+  const parts = cy.nodes().orphans().filter((n) => n.data("kind") === "group");
+  const loose = cy.nodes().orphans().not(parts);
+  const blocks = [];
+  if (loose.length) blocks.push(loose.union(loose.descendants()));
+  parts.forEach((p) => blocks.push(p.union(p.descendants())));
+  let y = 0;
+  for (const nodes of blocks) {
+    nodes.union(nodes.edgesWith(nodes)).layout(autoLayout()).run();
+    const bb = nodes.boundingBox();
+    nodes.filter((n) => !n.isParent()).shift({ x: -bb.x1, y: y - bb.y1 });
+    y += bb.h + 100;
+  }
+}
+
+// Start at a readable zoom: fit when the diagram is small, otherwise show the top of the diagram.
+function initialView() {
+  cy.fit(undefined, 30);
+  if (cy.zoom() >= 0.8) return;
+  const bb = cy.elements().boundingBox();
+  cy.zoom(0.85);
+  const x = bb.w * 0.85 + 60 <= cy.width() ? cy.width() / 2 - (bb.x1 + bb.w / 2) * 0.85 : 30 - bb.x1 * 0.85;
+  cy.pan({ x, y: 30 - bb.y1 * 0.85 });
+}
+
+const scrollAxes = [
+  { axis: "x", bar: $("scrollX"), size: "width", client: "clientWidth", offset: "scrollLeft" },
+  { axis: "y", bar: $("scrollY"), size: "height", client: "clientHeight", offset: "scrollTop" },
+];
+let graphBounds, scrollFrame = 0;
+const scrollPadding = 30;
+
+function syncScrollbars() {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    const zoom = cy.zoom(), pan = cy.pan();
+    for (const s of scrollAxes) {
+      const viewport = s.bar[s.client];
+      s.start = graphBounds[s.axis + "1"] * zoom - scrollPadding;
+      const end = graphBounds[s.axis + "2"] * zoom + scrollPadding;
+      const range = Math.max(0, Math.round(end - s.start - viewport));
+      s.bar.firstElementChild.style[s.size] = `${viewport + range}px`;
+      s.bar[s.offset] = Math.min(range, Math.max(0, Math.round(-pan[s.axis] - s.start)));
+      s.position = s.bar[s.offset];
+    }
+  });
+}
+
+for (const s of scrollAxes) {
+  s.bar.addEventListener("scroll", () => {
+    const position = s.bar[s.offset];
+    // Ignore events from syncing the thumb to the canvas.
+    if (!cy || position === s.position) return;
+    s.position = position;
+    cy.pan(s.axis, -s.start - position);
+  });
+}
+
+function updateGraphBounds() {
+  graphBounds = cy.elements().boundingBox();
+  syncScrollbars();
+}
+
+function render(data) {
+  current = data;
+  $("status").textContent = "";
+  const heading = data.lang === "zh-CN" ? data.title : data.file.split("/").pop().replace(/\.md$/, "");
+  document.title = heading + " · " + t("title");
+  if (cy) cy.destroy();
+  const els = JSON.parse(JSON.stringify(data.elements));
+  colorParts(els);
+  const fixed = $("layout").value === "preset" && data.layout === "preset";
+  if (!fixed) els.forEach((e) => { delete e.position; delete e.data.route; });
+  cy = cytoscape({ container: $("cy"), elements: els, style, wheelSensitivity: 0.25, minZoom: 0.05, maxZoom: 3,
+    layout: { name: "preset", fit: false } });
+  if (fixed) applyRoutes();
+  else if (data.kind === "consolidated") stackParts();
+  else cy.layout(autoLayout()).run();
+  initialView();
+  if (keepView) { cy.zoom(keepView.zoom); cy.pan(keepView.pan); keepView = null; }
+  applyLock();
+
+  updateGraphBounds();
+  cy.on("viewport resize", syncScrollbars);
+  cy.on("dragfree", "node", updateGraphBounds);
+  cy.on("mouseover", "node", (e) => focus(e.target));
+  cy.on("mouseout", "node", () => unfocus());
+  cy.on("tap", "node", (e) => showNode(e.target));
+  cy.on("dbltap", "node", (e) => {
+    let n = e.target;
+    if (n.data("kind") === "title") n = n.parent();
+    const w = wikiUrl(n);
+    if (w) window.open(w.url, "_blank", "noopener");
+  });
+  cy.on("tap", (e) => { if (e.target === cy) { unfocus(); about(); } });
+  about();
+}
+
+function focus(n) {
+  if (n.data("kind") === "group") return;
+  const near = n.closedNeighborhood().union(n.ancestors()).union(n.descendants());
+  const edges = n.connectedEdges().union(n.descendants().connectedEdges());
+  const keep = near.union(edges).union(edges.connectedNodes()).union(edges.connectedNodes().ancestors());
+  cy.batch(() => {
+    cy.elements().not(keep).addClass("faded");
+    n.addClass("focus"); edges.addClass("focus");
+  });
+}
+function unfocus() { cy.batch(() => cy.elements().removeClass("faded focus")); }
+
+function nodeQuery(n, field) {
+  return n.data(field) || (n.data("kind") === "box" ? n.children("[kind='title']").data(field) : null);
+}
+
+function wikiUrl(n) {
+  if ($("lang").value === "zh-CN") {
+    const q = nodeQuery(n, "qZh") || nodeQuery(n, "q");
+    return q ? { url: "https://zh.wikipedia.org/w/index.php?variant=zh-cn&search=" + encodeURIComponent(q), exact: false, title: q } : null;
+  }
+  const p = n.data("pid") && KT_PEOPLE[n.data("pid")];
+  if (p && p.enwiki) return { url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.enwiki.replace(/ /g, "_")), exact: true, title: p.enwiki };
+  const q = nodeQuery(n, "q");
+  if (!q) return null;
+  return { url: "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(q), exact: false, title: q };
+}
+
+// Short description from the Wikipedia summary API. People and works use their linked article
+// or an exact localized title if available, with an English fallback.
+const descCache = new Map();
+async function wikiSummary(host, title) {
+  const options = host === "zh" ? { headers: { "Accept-Language": "zh-CN" } } : undefined;
+  const r = await fetch(`https://${host}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`, options);
+  if (!r.ok) return null;
+  const j = await r.json();
+  if (j.type === "disambiguation" || !j.extract) return null;
+  return { text: j.extract, url: j.content_urls?.desktop?.page, title: j.title };
+}
+async function loadDesc(n, token) {
+  const box = $("desc");
+  if (!box) return;
+  const p = n.data("pid") && KT_PEOPLE[n.data("pid")];
+  const L = $("lang").value;
+  const key = (n.data("pid") || n.data("q") || "") + "|" + L;
+  let d = descCache.get(key);
+  if (d === undefined) {
+    d = null;
+    try {
+      if (L === "zh-CN") {
+        const q = nodeQuery(n, "qZh") || nodeQuery(n, "q");
+        if (q) d = await wikiSummary("zh", q);
+      } else if (p && L !== "en" && p[L + "wiki"]) d = await wikiSummary(L, p[L + "wiki"]);
+      if (!d && p && p.enwiki) d = await wikiSummary("en", p.enwiki);
+      if (!d && !p) {
+        // Only an article whose title (or redirect) is exactly the item's English name; no fuzzy search.
+        const q = nodeQuery(n, "q");
+        if (q) d = await wikiSummary("en", q);
+      }
+    } catch (e) { d = null; }
+    descCache.set(key, d);
+  }
+  if (token !== descToken) return;
+  box.innerHTML = d
+    ? `${esc(d.text)}<small>${t("descFrom")}: <a href="${esc(d.url || "#")}" target="_blank" rel="noopener">${esc(d.title)}</a></small>`
+    : `<small>${t("descNone")}</small>`;
+}
+let descToken = 0;
+
+function showNode(n) {
+  if (n.data("kind") === "title") n = n.parent();
+  if (["group", "junction"].includes(n.data("kind"))) return;
+  const pid = n.data("pid"), p = pid && KT_PEOPLE[pid];
+  const w = wikiUrl(n);
+  const L = $("lang").value;
+  setInfo(true);
+  const wikiBtn = w ? `<a class="wikibtn" href="${esc(w.url)}" target="_blank" rel="noopener">${t(w.exact ? "wikiOpen" : "wikiSearch")}: ${esc(w.title)} ↗</a>` : "";
+  const descBox = w || p ? `<div class="desc" id="desc"><small>${t("descLoading")}</small></div>` : "";
+  const token = ++descToken;
+  if (!p) {
+    const lab = n.data("label") || (n.children("[kind='title']").data("label") || "");
+    $("info").innerHTML = `
+      <p><button class="close" title="${t("hide")}" onclick="setInfo(false)">×</button><a href="#" id="back">${t("back")}</a></p>
+      <h2>${esc(lab.split("\n")[0])}</h2>${wikiBtn}<p>${esc(lab)}</p>${descBox}`;
+    $("back").onclick = (e) => { e.preventDefault(); about(); };
+    loadDesc(n, token);
+    return;
+  }
+  const personName = L === "zh-CN" ? n.data("nameZh") : L !== "en" && p["label_" + L];
+  const personDesc = L === "zh-CN" ? n.data("descZh") : p.desc;
+  $("info").innerHTML = `
+    <p><button class="close" title="${t("hide")}" onclick="setInfo(false)">×</button><a href="#" id="back">${t("back")}</a></p>
+    <h2>${esc(personName || p.label)}</h2>
+    ${wikiBtn}
+    ${p.img ? `<img class="portrait" src="${esc(p.img)}" alt="">` : ""}
+    <p>${esc(n.data("label"))}</p>
+    ${descBox}
+    <table>
+      <tr><td>${L === "zh-CN" ? "维基数据" : "Wikidata"}</td><td><a href="https://www.wikidata.org/wiki/${esc(pid)}" target="_blank" rel="noopener">${esc(pid)}</a> ${esc(personDesc || "")}</td></tr>
+      ${p.years && p.years !== "–" ? `<tr><td>${t("life")}</td><td>${esc(p.years)}</td></tr>` : ""}
+      ${p.file ? `<tr><td>${t("image")}</td><td><a href="${esc(p.file_page)}" target="_blank" rel="noopener">${esc(p.file)}</a></td></tr>
+      <tr><td>${t("author")}</td><td>${esc(p.artist || "—")}</td></tr>
+      <tr><td>${t("license")}</td><td>${p.license_url ? `<a href="${esc(p.license_url)}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license)}</td></tr>` : ""}
+    </table>`;
+  $("back").onclick = (e) => { e.preventDefault(); about(); };
+  loadDesc(n, token);
+}
+
+{
+  const want = new URLSearchParams(location.hash.slice(1)).get("d");
+  const hit = want && KT_INDEX.find((d) => d.slug === want);
+  if (hit) { $("lang").value = hit.lang; }
+}
+// Locked: cards cannot be dragged and the wheel scrolls the view instead of zooming.
+function applyLock() {
+  if (cy) { cy.autoungrabify(locked); cy.userZoomingEnabled(!locked); }
+  $("lock").textContent = t(locked ? "locked" : "unlocked");
+  $("lock").classList.toggle("on", locked);
+}
+$("lock").onclick = () => { locked = !locked; applyLock(); };
+$("cy").addEventListener("wheel", (e) => {
+  if (!locked || !cy) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.ctrlKey) {
+    const r = $("cy").getBoundingClientRect();
+    const z = Math.min(cy.maxZoom(), Math.max(cy.minZoom(), cy.zoom() * Math.pow(0.999, e.deltaY)));
+    cy.zoom({ level: z, renderedPosition: { x: e.clientX - r.left, y: e.clientY - r.top } });
+    return;
+  }
+  const dx = e.shiftKey ? e.deltaY : e.deltaX, dy = e.shiftKey ? 0 : e.deltaY;
+  cy.panBy({ x: -dx, y: -dy });
+}, { passive: false, capture: true });
+function setInfo(open) {
+  document.body.classList.toggle("hide-info", !open);
+  $("toggleInfo").classList.toggle("on", open);
+  if (cy) cy.resize();
+}
+$("toggleInfo").onclick = () => setInfo(document.body.classList.contains("hide-info"));
+$("lang").onchange = () => {
+  // Keep the same diagram (its counterpart in the new language) and the same zoom and position.
+  const cur = KT_INDEX.find((d) => d.slug === $("diagram").value);
+  const twin = cur && KT_INDEX.find((d) => d.lang === $("lang").value && d.key === cur.key);
+  if (twin) {
+    history.replaceState(null, "", "#d=" + encodeURIComponent(twin.slug));
+    if (cy) keepView = { zoom: cy.zoom(), pan: { ...cy.pan() } };
+  }
+  applyLang();
+  fillDiagrams();
+};
+$("diagram").onchange = () => load($("diagram").value);
+$("layout").onchange = () => { if (current) { $("status").textContent = t("layout"); setTimeout(() => render(current), 30); } };
+$("fit").onclick = () => cy && cy.animate({ fit: { padding: 30 } }, { duration: 250 });
+// Fit the diagram's width to the screen and keep the current vertical place (top if it was off-screen).
+$("fitw").onclick = () => {
+  if (!cy) return;
+  const bb = cy.elements().boundingBox(), pad = 30;
+  const z = Math.min(cy.maxZoom(), (cy.width() - 2 * pad) / bb.w);
+  const centerY = (cy.height() / 2 - cy.pan().y) / cy.zoom();
+  const y = Math.min(Math.max(centerY, bb.y1 + (cy.height() / 2 - pad) / z), Math.max(bb.y1 + (cy.height() / 2 - pad) / z, bb.y2 - (cy.height() / 2 - pad) / z));
+  cy.animate({ zoom: z, pan: { x: pad - bb.x1 * z, y: cy.height() / 2 - y * z } }, { duration: 250 });
+};
+$("zin").onclick = () => cy && cy.zoom({ level: cy.zoom() * 1.25, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+$("zout").onclick = () => cy && cy.zoom({ level: cy.zoom() / 1.25, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+$("search").oninput = () => {
+  if (!cy) return;
+  const q = $("search").value.trim().toLowerCase();
+  cy.elements().removeClass("hit faded");
+  if (!q) return;
+  const hits = cy.nodes().filter((n) => String(n.data("label")).toLowerCase().includes(q));
+  cy.elements().not(hits).not(hits.ancestors()).addClass("faded");
+  hits.addClass("hit");
+  if (hits.length) cy.animate({ fit: { eles: hits, padding: 120 } }, { duration: 300 });
+};
+applyLang();
+setInfo(false);
+new ResizeObserver(() => { if (cy) cy.resize(); }).observe($("viewport"));
+fillDiagrams();
+</script>
+</body>
+</html>
