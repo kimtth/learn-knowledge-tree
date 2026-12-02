@@ -5,6 +5,9 @@
 Knowledge Tree maps how ideas developed and thinkers influenced one another over time in one chart per subject, with related people, buildings, artworks, and Wikipedia links in multiple languages.
 
 <div align="center">
+
+[Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 38-subject dropdown, explore five periods of computing history, and preview four languages.
+
 <table>
   <tr>
     <th align="center">English</th>
