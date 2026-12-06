@@ -133,7 +133,7 @@
   .scrollbar > div { min-width:1px; min-height:1px; }
   .scrollbar::-webkit-scrollbar { width:16px; height:16px; }
   .scrollbar::-webkit-scrollbar-thumb { background:#73736d; border:3px solid var(--bg); border-radius:8px; }
-  #cy { position:absolute; inset:0; }
+  #cy { position:absolute; inset:0; touch-action:none; }
   #zoom { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; gap:4px; }
   #zoom button { width:34px; height:34px; font-size:18px; padding:0; box-shadow:0 1px 3px rgba(0,0,0,.15); }
   aside { width:330px; background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:14px; font-size:13px; line-height:1.5; }
@@ -673,8 +673,12 @@ function showNode(n) {
   if (hit) { $("lang").value = hit.lang; }
 }
 // Locked: cards cannot be dragged and the wheel scrolls the view instead of zooming.
+// On touch screens, dragging anywhere (cards and groups included) pans and pinching zooms.
 function applyLock() {
-  if (cy) { cy.autoungrabify(locked); cy.userZoomingEnabled(!locked); }
+  if (cy) {
+    cy.autoungrabify(locked);
+    if (locked) cy.nodes().panify(); else cy.nodes().unpanify();
+  }
   $("lock").textContent = t(locked ? "locked" : "unlocked");
   $("lock").classList.toggle("on", locked);
 }
@@ -682,7 +686,8 @@ $("lock").onclick = () => { locked = !locked; applyLock(); };
 $("cy").addEventListener("wheel", (e) => {
   if (!locked || !cy) return;
   e.preventDefault();
-  e.stopPropagation();
+  // Registered before Cytoscape's own wheel listener, so this also blocks its wheel zoom.
+  e.stopImmediatePropagation();
   if (e.ctrlKey) {
     const r = $("cy").getBoundingClientRect();
     const z = Math.min(cy.maxZoom(), Math.max(cy.minZoom(), cy.zoom() * Math.pow(0.999, e.deltaY)));
