@@ -10,10 +10,10 @@ Knowledge Tree maps how ideas developed and thinkers influenced one another over
 
 <table>
   <tr>
-    <th align="center">English</th>
-    <th align="center">Korean (한국어)</th>
-    <th align="center">Japanese (日本語)</th>
-    <th align="center">Simplified Chinese (简体中文)</th>
+    <th align="center"><div align="center">English</div></th>
+    <th align="center"><div align="center">Korean<br>(한국어)</div></th>
+    <th align="center"><div align="center">Japanese<br>(日本語)</div></th>
+    <th align="center"><div align="center">Simplified Chinese<br>(简体中文)</div></th>
   </tr>
   <tr>
     <td align="center"><a href="screenshots/01-viewer-english.png"><img src="screenshots/01-viewer-english.png" alt="English viewer showing Ada Lovelace's details" width="262"></a></td>
@@ -36,7 +36,7 @@ Hover over a person to highlight connections; select a person, building, or artw
 
 ## Subjects & Sources
 
-Academic Disciplines, Archaeology, Architecture, Art Styles, Biology, Buddhist Thought, Chemistry, Chinese Thought, Cinema, Computer Science, Cultural Anthropology, Economics, Educational Theory, Engineering, Geography, Historiography, Indian Philosophy, Islamic Philosophy, Japanese Cinema, Korean Thought, Legal Scholarship, Linguistics, Literature, Management Studies, Mathematics, Medicine, Modern and Contemporary Japanese Literature, Modern Biology, Music, Myth Studies, Photography, Physics, Political Science, Psychoanalysis, Psychology, Religious Studies, Statistics and Western Philosophy.
+1\) Academic Disciplines, 2) Archaeology, 3) Architecture, 4) Art Styles, 5) Biology, 6) Buddhist Thought, 7) Chemistry, 8) Chinese Thought, 9) Cinema, 10) Computer Science, 11) Cultural Anthropology, 12) Economics, 13) Educational Theory, 14) Engineering, 15) Geography, 16) Historiography, 17) Indian Philosophy, 18) Islamic Philosophy, 19) Japanese Cinema, 20) Korean Thought, 21) Legal Scholarship, 22) Linguistics, 23) Literature, 24) Management Studies, 25) Mathematics, 26) Medicine, 27) Modern and Contemporary Japanese Literature, 28) Modern Biology, 29) Music, 30) Myth Studies, 31) Photography, 32) Physics, 33) Political Science, 34) Psychoanalysis, 35) Psychology, 36) Religious Studies, 37) Statistics, 38) Western Philosophy.
 
 - **Inspiration:** The project was inspired by [*Botong-ui Gyoyang*](https://books.google.com/books?vid=ISBN9791155401170) (ISBN 9791155401170), [*Gakumon no Shikumi Jiten*](https://ci.nii.ac.jp/ncid/BB21129196) (ISBN 9784534053688), [*The Knowledge Web*](https://www.simonandschuster.com/books/The-Knowledge-Web/James-Burke/9780684859354) [(web-ui)](https://github.com/knowledge-web/kweb-ui) (ISBN 9780684859354).
 - **Chart data:** Wikipedia and other cited references were used to revise and expand the charts and to develop seven additional charts: Buddhist Thought, Chinese Thought, Computer Science, Indian Philosophy, Islamic Philosophy, Korean Thought, and Modern Biology.
