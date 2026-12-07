@@ -1,6 +1,6 @@
 # Knowledge Tree
 
-> 🌐 [Website](https://kimtth.github.io/learn-knowledge-tree/)🔹Part of [Cosmopedia](https://github.com/kimtth/learn-cosmopedia-dist), a multilingual concise encyclopedia project.
+> 🌐 [Website](https://kimtth.github.io/learn-knowledge-tree-anything/)🔹Part of [Cosmopedia](https://github.com/kimtth/learn-cosmopedia-dist), a multilingual concise encyclopedia project.
 
 Knowledge Tree maps how ideas developed and thinkers influenced one another over time in one chart per subject, with related people, buildings, artworks, and Wikipedia links in multiple languages.
 
@@ -36,10 +36,10 @@ Hover over a person to highlight connections; select a person, building, or artw
 
 ## Subjects & Sources
 
-1\) Academic Disciplines, 2) Archaeology, 3) Architecture, 4) Art Styles, 5) Biology, 6) Buddhist Thought, 7) Chemistry, 8) Chinese Thought, 9) Cinema, 10) Computer Science, 11) Cultural Anthropology, 12) Economics, 13) Educational Theory, 14) Engineering, 15) Geography, 16) Historiography, 17) Indian Philosophy, 18) Islamic Philosophy, 19) Japanese Cinema, 20) Korean Thought, 21) Legal Scholarship, 22) Linguistics, 23) Literature, 24) Management Studies, 25) Mathematics, 26) Medicine, 27) Modern and Contemporary Japanese Literature, 28) Modern Biology, 29) Music, 30) Myth Studies, 31) Photography, 32) Physics, 33) Political Science, 34) Psychoanalysis, 35) Psychology, 36) Religious Studies, 37) Statistics, 38) Western Philosophy.
+1\) Academic Disciplines, 2) Archaeology, 3) Architecture, 4) Art Styles, 5) Biology, 6) Buddhist Thought, 7) Chemistry, 8) Chinese Thought, 9) Cinema, 10) Computer Science, 11) Cultural Anthropology, 12) Economics, 13) Educational Theory, 14) Engineering, 15) Geography, 16) Historiography, 17) Indian Philosophy, 18) Islamic Philosophy, 19) Japanese Cinema, 20) Korean Thought, 21) Legal Scholarship, 22) Linguistics, 23) Literature, 24) Management Studies, 25) Mathematics, 26) Medicine, 27) Modern and Contemporary Japanese Literature, 28) Modern Biology, 29) Music, 30) Myth Studies, 31) Photography, 32) Physics, 33) Political Science, 34) Psychoanalysis, 35) Psychology, 36) Religious Studies, 37) Statistics, 38) Western Philosophy, 39) Bible, 40) Greek and Roman Mythology.
 
 - **Inspiration:** The project was inspired by [*Botong-ui Gyoyang*](https://books.google.com/books?vid=ISBN9791155401170) (ISBN 9791155401170), [*Gakumon no Shikumi Jiten*](https://ci.nii.ac.jp/ncid/BB21129196) (ISBN 9784534053688), [*The Knowledge Web*](https://www.simonandschuster.com/books/The-Knowledge-Web/James-Burke/9780684859354) [(web-ui)](https://github.com/knowledge-web/kweb-ui) (ISBN 9780684859354).
-- **Chart data:** Wikipedia and other cited references were used to revise and expand the charts and to develop seven additional charts: Buddhist Thought, Chinese Thought, Computer Science, Indian Philosophy, Islamic Philosophy, Korean Thought, and Modern Biology.
+- **Chart data:** Wikipedia and other cited references were used to revise and expand the charts and to develop nine additional charts: Bible, Buddhist Thought, Chinese Thought, Computer Science, Greek and Roman Mythology, Indian Philosophy, Islamic Philosophy, Korean Thought, and Modern Biology.
 - **Images:** Portraits and artwork thumbnails come from Wikimedia Commons via Wikidata.
 
 ## Try it
@@ -53,3 +53,11 @@ Commit and push `main` with the extracted `viewer/img/` folder. In the repositor
 The root `index.html` redirects visitors to the viewer. `.nojekyll` keeps GitHub Pages from processing the site with Jekyll, so it serves `viewer/data/_index.js` as-is.
 
 The viewer uses prebuilt data in `viewer/data/` and does not need `sources/` to deploy or run. The chart sources, correction records, and people metadata live in `sources/`.
+
+## Contributing
+
+To add a new tree, use the [`generate-knowledge-tree`](.github/skills/generate-knowledge-tree/SKILL.md) agent skill with GitHub Copilot or another agent that supports skills. For example:
+
+> Use the generate-knowledge-tree skill to add a knowledge tree of astronomy.
+
+The skill researches the subject on Wikipedia and writes the chart as Mermaid in `sources/consolidated/<locale>/` in English, Korean, Japanese, and Simplified Chinese. It links people and works to Wikidata, adds freely licensed thumbnails to `sources/img.zip` and `viewer/credits.html`, and builds the viewer data. Its scripts need only Node.js 18 or later. Before you open a pull request, check the new chart in the viewer in each language.
