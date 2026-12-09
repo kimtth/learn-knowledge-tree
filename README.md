@@ -6,7 +6,7 @@ Knowledge Tree maps how ideas developed and thinkers influenced one another over
 
 <div align="center">
 
-[Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 56-subject dropdown, explore five periods of computing history, and preview four languages.
+[Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 59-subject dropdown, explore five periods of computing history, and preview four languages.
 
 <table>
   <tr>
