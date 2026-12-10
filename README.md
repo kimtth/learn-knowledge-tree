@@ -6,7 +6,7 @@ Knowledge Tree maps how ideas developed and thinkers influenced one another over
 
 <div align="center">
 
-[Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 59-subject dropdown, explore five periods of computing history, and preview four languages.
+<!-- [Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 59-subject dropdown, explore five periods of computing history, and preview four languages. -->
 
 <table>
   <tr>
@@ -36,7 +36,17 @@ Hover over a person to highlight connections; select a person, building, or artw
 
 ## Subjects & Sources
 
-1\) Academic Disciplines, 2) Archaeology, 3) Architecture, 4) Art Styles, 5) Biology, 6) Buddhist Thought, 7) Chemistry, 8) Chinese Thought, 9) Cinema, 10) Computer Science, 11) Cultural Anthropology, 12) Economics, 13) Educational Theory, 14) Engineering, 15) Geography, 16) Historiography, 17) Indian Philosophy, 18) Islamic Philosophy, 19) Japanese Cinema, 20) Korean Thought, 21) Legal Scholarship, 22) Linguistics, 23) Literature, 24) Management Studies, 25) Mathematics, 26) Medicine, 27) Modern and Contemporary Japanese Literature, 28) Modern Biology, 29) Music, 30) Myth Studies, 31) Photography, 32) Physics, 33) Political Science, 34) Psychoanalysis, 35) Psychology, 36) Religious Studies, 37) Statistics, 38) Western Philosophy, 39) Bible, 40) Greek and Roman Mythology, 41) Sociology, 42) Theatre, 43) Astronomy, 44) Dance, 45) Geology, 46) Geologic Time Scale, 47) Logic, 48) Philosophy of Science, 49) Military Strategy, 50) International Relations, 51) Art History, 52) Christian Theology, 53) Language Families, 54) Tree of Life, 55) Christian Denominations, 56) Chinese Dynasties, 57) Neuroscience, 58) Engineering Mathematics, 59) World History.
+Browse **59 subjects**, grouped by area from most to least populated, with subjects alphabetized within each group.
+
+| Society & Human Behavior | Philosophy, Religion & Mythology | Natural Sciences & Medicine |
+| --- | --- | --- |
+| 1. Academic Disciplines<br>2. Cultural Anthropology<br>3. Economics<br>4. Educational Theory<br>5. International Relations<br>6. Legal Scholarship<br>7. Linguistics<br>8. Management Studies<br>9. Military Strategy<br>10. Political Science<br>11. Psychoanalysis<br>12. Psychology<br>13. Sociology | 14. Bible<br>15. Buddhist Thought<br>16. Chinese Thought<br>17. Christian Denominations<br>18. Christian Theology<br>19. Greek and Roman Mythology<br>20. Indian Philosophy<br>21. Islamic Philosophy<br>22. Korean Thought<br>23. Myth Studies<br>24. Philosophy of Science<br>25. Religious Studies<br>26. Western Philosophy | 27. Astronomy<br>28. Biology<br>29. Chemistry<br>30. Geography<br>31. Geologic Time Scale<br>32. Geology<br>33. Medicine<br>34. Modern Biology<br>35. Neuroscience<br>36. Physics<br>37. Tree of Life |
+
+| Arts & Literature | Mathematics, Computing & Engineering | History & Civilizations |
+| --- | --- | --- |
+| 38. Architecture<br>39. Art History<br>40. Art Styles<br>41. Cinema<br>42. Dance<br>43. Japanese Cinema<br>44. Literature<br>45. Modern and Contemporary Japanese Literature<br>46. Music<br>47. Photography<br>48. Theatre | 49. Computer Science<br>50. Engineering<br>51. Engineering Mathematics<br>52. Logic<br>53. Mathematics<br>54. Statistics | 55. Archaeology<br>56. Chinese Dynasties<br>57. Historiography<br>58. Language Families<br>59. World History |
+
+### Sources
 
 - **Inspiration:** The project was inspired by [*Botong-ui Gyoyang*](https://books.google.com/books?vid=ISBN9791155401170) (ISBN 9791155401170), [*Gakumon no Shikumi Jiten*](https://ci.nii.ac.jp/ncid/BB21129196) (ISBN 9784534053688), [*The Knowledge Web*](https://www.simonandschuster.com/books/The-Knowledge-Web/James-Burke/9780684859354) [(web-ui)](https://github.com/knowledge-web/kweb-ui) (ISBN 9780684859354).
 - **Chart data:** Wikipedia and other cited references were used to revise and expand the charts and to develop nine additional charts: Bible, Buddhist Thought, Chinese Thought, Computer Science, Greek and Roman Mythology, Indian Philosophy, Islamic Philosophy, Korean Thought, and Modern Biology.
